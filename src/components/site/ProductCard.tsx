@@ -7,6 +7,7 @@ import { useCart } from "@/lib/cart";
 import { formatNaira } from "@/lib/format";
 import { PLACEHOLDER_IMAGE, type Product } from "@/lib/types";
 import { QuantitySelector } from "./QuantitySelector";
+import { WhatsAppOrderButton } from "./WhatsAppOrderButton";
 
 export function ProductCard({ product, showDescription = false, categoryName }: { product: Product; showDescription?: boolean; categoryName?: string }) {
   const [qty, setQty] = useState(1);
@@ -47,6 +48,7 @@ export function ProductCard({ product, showDescription = false, categoryName }: 
             <ShoppingBag /> Add to Cart
           </Button>
         </div>
+        <WhatsAppOrderButton product={product} quantity={qty} className="h-9 w-full px-3 text-[0.7rem]" />
       </div>
     </article>
   );

@@ -4,6 +4,7 @@ import { ArrowRight, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CollectionCard } from "@/components/site/CollectionCard";
 import { ProductCard } from "@/components/site/ProductCard";
+import { Testimonials } from "@/components/site/Testimonials";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { catalogQuery } from "@/lib/queries";
 
@@ -49,6 +50,8 @@ function HomePage() {
     <section className="bg-peach/60 py-16 md:py-24"><div className="container-shop"><SectionHeading eyebrow="FIND YOUR RITUAL" script="Made for your moments" title="Browse by collection" intro="A considered little corner for every part of your routine." /><div className="mt-9 grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-6">{collections.map((category, index) => <CollectionCard key={category.id} category={category} count={data.products.filter((p) => p.category_id === category.id).length} className={index === 0 ? "md:col-span-2" : ""} />)}</div></div></section>
 
     <section className="container-shop grid items-center gap-10 py-16 md:grid-cols-2 md:gap-16 md:py-24"><div className="relative"><img src="/images/about.jpg" alt="JUST GLOW skincare, thoughtfully selected" loading="lazy" className="aspect-[4/5] w-full object-cover" /><span className="absolute -bottom-4 -right-4 bg-primary px-5 py-4 text-sm font-semibold text-primary-foreground shadow-soft">Care, with intention</span></div><div className="py-4"><SectionHeading align="left" eyebrow="THE HEART OF JUST GLOW" script="A softer kind of self-care" title="Your everyday glow starts here." intro="We believe feeling good in your skin can begin with a small ritual. JUST GLOW brings together skincare and body care for your everyday routine, chosen to make those moments a little more special." /><Button asChild variant="brand" className="mt-7"><Link to="/about">Our story <ArrowRight /></Link></Button></div></section>
+
+    <Testimonials />
 
     <section className="bg-foreground py-16 text-background md:py-20"><div className="container-shop flex flex-col items-start justify-between gap-8 md:flex-row md:items-center"><div><span className="eyebrow text-peach">A NOTE FROM JUST GLOW</span><h2 className="mt-3 max-w-xl text-3xl font-semibold md:text-4xl">A little care can change the feel of a whole day.</h2><p className="mt-3 max-w-lg text-sm leading-7 text-background/70">Take a breath, find your ritual, and let your glow be yours.</p></div><Button asChild variant="soft" size="xl"><Link to="/shop">Find your favourites <Sparkles /></Link></Button></div></section>
   </main>;

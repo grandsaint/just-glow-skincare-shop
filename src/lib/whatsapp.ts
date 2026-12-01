@@ -29,6 +29,11 @@ export function buildWhatsAppOrderMessage(items: OrderLine[]): string {
   ].join("\n");
 }
 
+/** Pre-filled message for ordering a single product. */
+export function buildSingleProductMessage(item: OrderLine): string {
+  return buildWhatsAppOrderMessage([item]);
+}
+
 /** Strips everything but digits so "+234 800-000" becomes "234800000". */
 export function normalizeWhatsAppNumber(raw: string): string {
   return raw.replace(/\D/g, "");

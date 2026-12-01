@@ -3,6 +3,7 @@ import { createFileRoute, notFound, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
+import { WhatsAppOrderButton } from "@/components/site/WhatsAppOrderButton";
 import { QuantitySelector } from "@/components/site/QuantitySelector";
 import { catalogQuery } from "@/lib/queries";
 import { useCart } from "@/lib/cart";
@@ -47,6 +48,7 @@ function ProductPage() {
         <div className="flex flex-wrap items-center gap-3">
           <QuantitySelector value={qty} onChange={setQty} />
           <Button variant="brand" size="lg" onClick={() => { addItem(product, qty); toast.success(`${qty} × ${product.name} added to your cart`); }}>Add to Cart</Button>
+          <WhatsAppOrderButton product={product} quantity={qty} size="lg" />
         </div>
       </div>
     </main>

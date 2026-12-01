@@ -31,11 +31,11 @@ export interface SiteSettings {
 }
 
 export const DEFAULT_SETTINGS: SiteSettings = {
-  whatsapp_number: "2348000000000",
-  business_email: "hello@justglow.ng",
-  phone: "+234 800 000 0000",
-  instagram_url: "https://instagram.com/",
-  facebook_url: "https://facebook.com/",
+  whatsapp_number: "2349150406703",
+  business_email: "aishatjumai2@gmail.com",
+  phone: "+234 915 040 6703",
+  instagram_url: "https://www.instagram.com/mamaglowsalesacademy_skincare?lqvp=cGsyMnF5bmJ1eW1m",
+  facebook_url: "https://www.facebook.com/share/1AGb7xcJhD/",
   tiktok_url: "https://tiktok.com/",
 };
 

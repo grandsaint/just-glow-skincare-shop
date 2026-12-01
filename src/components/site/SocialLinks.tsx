@@ -2,7 +2,8 @@ import { useQuery } from "@tanstack/react-query";
 import { settingsQuery } from "@/lib/queries";
 import { DEFAULT_SETTINGS } from "@/lib/types";
 import { cn } from "@/lib/utils";
-import { FacebookIcon, InstagramIcon, TikTokIcon } from "./icons";
+import { FacebookIcon, GmailIcon, InstagramIcon, WhatsAppIcon } from "./icons";
+import { whatsAppLink } from "@/lib/whatsapp";
 
 export function SocialLinks({ className, variant = "soft" }: { className?: string; variant?: "soft" | "solid" }) {
   const { data } = useQuery(settingsQuery);
@@ -10,7 +11,8 @@ export function SocialLinks({ className, variant = "soft" }: { className?: strin
   const links = [
     { label: "Instagram", href: s.instagram_url, Icon: InstagramIcon },
     { label: "Facebook", href: s.facebook_url, Icon: FacebookIcon },
-    { label: "TikTok", href: s.tiktok_url, Icon: TikTokIcon },
+    { label: "Gmail", href: `mailto:${s.business_email}`, Icon: GmailIcon },
+    { label: "WhatsApp", href: whatsAppLink(s.whatsapp_number), Icon: WhatsAppIcon },
   ];
   return (
     <div className={cn("flex items-center gap-3", className)}>
@@ -18,7 +20,7 @@ export function SocialLinks({ className, variant = "soft" }: { className?: strin
         <a
           key={label}
           href={href}
-          target="_blank"
+          target={href.startsWith("mailto:") ? undefined : "_blank"}
           rel="noopener noreferrer"
           aria-label={label}
           className={cn(
