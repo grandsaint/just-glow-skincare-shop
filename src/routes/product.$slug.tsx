@@ -8,14 +8,14 @@ import { QuantitySelector } from "@/components/site/QuantitySelector";
 import { catalogQuery } from "@/lib/queries";
 import { useCart } from "@/lib/cart";
 import { formatNaira } from "@/lib/format";
-import { PLACEHOLDER_IMAGE } from "@/lib/types";
+import { resolveImageUrl } from "@/lib/images";
 
 export const Route = createFileRoute("/product/$slug")({
   loader: async ({ context, params }) => {
     const data = await context.queryClient.ensureQueryData(catalogQuery);
     const product = data.products.find((p) => p.slug === params.slug);
     if (!product) throw notFound();
-    return { name: product.name, description: product.short_description };
+    return { name: product.name, description: product.short_description, image: resolveImageUrl(product.image_url) };
   },
   head: ({ loaderData }) => ({
     meta: [
@@ -24,6 +24,11 @@ export const Route = createFileRoute("/product/$slug")({
       { property: "og:title", content: loaderData?.name ?? "Just Glow product" },
       { property: "og:description", content: loaderData?.description ?? "Just Glow skincare product." },
       { property: "og:type", content: "product" },
+      { name: "twitter:card", content: "summary_large_image" },
+      ...(loaderData?.image.startsWith("https://") ? [
+        { property: "og:image", content: loaderData.image },
+        { name: "twitter:image", content: loaderData.image },
+      ] : []),
     ],
   }),
   component: ProductPage,
@@ -40,7 +45,7 @@ function ProductPage() {
   const { addItem } = useCart();
   return (
     <main className="container-shop grid gap-10 py-12 md:grid-cols-2 md:py-20">
-      <img src={product.image_url || PLACEHOLDER_IMAGE} alt={product.name} className="aspect-square w-full rounded-3xl object-cover shadow-card" />
+      <img src={resolveImageUrl(product.image_url)} alt={product.name} className="aspect-square w-full rounded-3xl object-cover shadow-card" />
       <div className="flex flex-col gap-5">
         <h1 className="text-3xl font-bold md:text-4xl">{product.name}</h1>
         <p className="text-2xl font-bold text-primary">{formatNaira(product.price)}</p>

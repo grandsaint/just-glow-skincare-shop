@@ -32,3 +32,4 @@ use the editor.
 ## Project architecture
 
 - Keep customer pages as top-level TanStack file routes inside the shared `SiteLayout`, and put privileged shop management behind authenticated, server-validated functions so public shopping remains accessible without exposing admin actions.
+- Resolve hosted media with the shared image URL helper at every image rendering boundary, including persisted carts; Lovable media and private-image proxy paths must target their original host on external deployments while local public files remain relative.

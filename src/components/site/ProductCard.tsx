@@ -5,7 +5,8 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { useCart } from "@/lib/cart";
 import { formatNaira } from "@/lib/format";
-import { PLACEHOLDER_IMAGE, type Product } from "@/lib/types";
+import { type Product } from "@/lib/types";
+import { resolveImageUrl } from "@/lib/images";
 import { QuantitySelector } from "./QuantitySelector";
 import { WhatsAppOrderButton } from "./WhatsAppOrderButton";
 
@@ -23,7 +24,7 @@ export function ProductCard({ product, showDescription = false, categoryName }: 
     <article className="group flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-card shadow-soft transition-all duration-500 hover:-translate-y-1.5 hover:shadow-card">
       <Link to="/product/$slug" params={{ slug: product.slug }} className="relative block aspect-square overflow-hidden bg-peach">
         <img
-          src={product.image_url || PLACEHOLDER_IMAGE}
+          src={resolveImageUrl(product.image_url)}
           alt={product.name}
           loading="lazy"
           width={600}

@@ -1,7 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { PLACEHOLDER_IMAGE, type Category } from "@/lib/types";
+import { type Category } from "@/lib/types";
+import { resolveImageUrl } from "@/lib/images";
 
 export function CollectionCard({ category, className, count }: { category: Category; className?: string; count?: number }) {
   return (
@@ -11,7 +12,7 @@ export function CollectionCard({ category, className, count }: { category: Categ
       className={cn("group relative isolate block min-h-72 overflow-hidden rounded-3xl shadow-soft", className)}
     >
       <img
-        src={category.image_url || PLACEHOLDER_IMAGE}
+        src={resolveImageUrl(category.image_url)}
         alt={category.name}
         loading="lazy"
         className="absolute inset-0 -z-10 h-full w-full scale-110 object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-100"

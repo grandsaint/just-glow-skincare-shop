@@ -17,6 +17,7 @@ export const Route = createFileRoute("/collections/$slug")({
       { property: "og:title", content: loaderData?.name ?? "Just Glow collection" },
       { property: "og:description", content: loaderData?.description ?? "Just Glow skincare collection." },
       { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: CollectionPage,
